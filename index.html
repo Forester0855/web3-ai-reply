@@ -8,40 +8,20 @@
 <title>Web3 AI Reply</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;padding:24px;background:#080d0a;
-color:#eaffef;font-family:Arial,sans-serif;
-}
+body{margin:0;padding:24px;background:#080d0a;color:#eaffef;font-family:Arial,sans-serif}
 h1{color:#39ff88;font-size:28px}
 p{color:#a3b5a7;line-height:1.6}
-input{
-width:100%;padding:17px;margin-top:20px;
-background:#111a14;color:white;
-border:1px solid #31553a;border-radius:12px;
-font-size:16px;
-}
-button{
-width:100%;padding:17px;margin-top:18px;
-border:0;border-radius:12px;
-background:#39ff88;color:#061109;
-font-size:16px;font-weight:bold;
-}
-.card{
-background:#111a14;border:1px solid #31553a;
-padding:18px;border-radius:12px;margin-top:20px;
-}
+input{width:100%;padding:17px;margin-top:20px;background:#111a14;color:white;border:1px solid #31553a;border-radius:12px;font-size:16px}
+button{width:100%;padding:17px;margin-top:18px;border:0;border-radius:12px;background:#39ff88;color:#061109;font-size:16px;font-weight:bold}
+.card{background:#111a14;border:1px solid #31553a;padding:18px;border-radius:12px;margin-top:20px}
 </style>
 </head>
 <body>
 
 <h1>⚡ Web3 AI Reply</h1>
-<p>X gönderisinin bağlantısını gir. Yapay zekâ içeriği inceleyip sana 3 özgün cevap hazırlasın.</p>
+<p>X gönderisinin bağlantısını yapıştır. Yapay zekâ içeriği inceleyip 3 cevap hazırlasın.</p>
 
-<input
-id="url"
-type="url"
-placeholder="X gönderi bağlantısını yapıştır"
->
+<input id="url" type="url" placeholder="X gönderi bağlantısı">
 
 <button onclick="generate()">3 AI Cevap Hazırla</button>
 
@@ -49,48 +29,40 @@ placeholder="X gönderi bağlantısını yapıştır"
 
 <script>
 function generate(){
-
 const url=document.getElementById("url").value.trim();
 
 if(!/^https?:\/\/(www\.)?(x\.com|twitter\.com)\//i.test(url)){
-alert("Geçerli bir X gönderi bağlantısı gir.");
+alert("Geçerli bir X bağlantısı gir.");
 return;
 }
 
-const prompt=`
-Şu X gönderisinin bağlantısını aç ve gönderinin
-gerçek içeriğini incele:
+const prompt=`Bu X gönderisinin bağlantısını aç ve gerçek içeriğini kendin oku:
 
 ${url}
 
-Gönderinin içeriğini kendin okuyup analiz et.
-İçeriğe erişemiyorsan tahmin yürütme, bunu belirt.
+İçeriğe erişebiliyorsan analiz et ve 3 farklı Türkçe Web3 cevabı hazırla.
 
-İçeriğe erişebiliyorsan:
-- 3 farklı Türkçe cevap hazırla.
-- Doğal ve samimi Web3 topluluğu dili kullan.
-- Kısa, özgün ve dikkat çekici yaz.
+Kurallar:
+- Doğal, samimi ve özgün yaz.
+- Kısa ve dikkat çekici ol.
 - Yapay zekâ gibi konuşma.
 - Gönderide olmayan bilgi uydurma.
-- Her cevap farklı bir yaklaşım taşısın.
+- Üç cevap birbirinden farklı olsun.
+- İçeriği okuyamıyorsan benden metin isteme; erişemediğini söyle.
 
-Sadece cevap önerilerini sun.
-Hiçbir şeyi otomatik paylaşma.
-`;
+Otomatik paylaşım yapma.`;
 
 document.getElementById("result").innerHTML=`
 <div class="card">
-<b>Bağlantı hazır!</b>
-<p>Gönderiyi ChatGPT'de incele ve cevapları oluştur.</p>
-<button onclick="openChat()">ChatGPT'de Aç</button>
+<b>Bağlantı hazır.</b>
+<button onclick="openChat()">ChatGPT'de Cevap Oluştur</button>
 </div>`;
 
 window.replyPrompt=prompt;
 }
 
 function openChat(){
-const link="https://chatgpt.com/?q="+
-encodeURIComponent(window.replyPrompt);
+const link="https://chatgpt.com/?q="+encodeURIComponent(window.replyPrompt);
 window.location.href=link;
 }
 </script>
