@@ -8,47 +8,63 @@
 <title>Web3 AI Reply</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080d0a;color:#eaffef;font-family:Arial,sans-serif;padding:22px}
-h1{color:#39ff88;font-size:27px}
-p{color:#9aafa1}
-textarea{width:100%;height:190px;background:#111a14;color:white;border:1px solid #294b34;border-radius:12px;padding:15px;font-size:16px}
-button{width:100%;padding:15px;margin-top:14px;border:0;border-radius:10px;background:#39ff88;color:#061109;font-weight:bold;font-size:16px}
-.card{background:#111a14;border:1px solid #294b34;padding:15px;border-radius:12px;margin-top:15px}
-.small{background:#263d2d;color:white}
+body{margin:0;padding:22px;background:#080d0a;color:#eaffef;font-family:Arial,sans-serif}
+h1{color:#39ff88}
+p{color:#9aafa1;line-height:1.5}
+input,textarea{width:100%;padding:14px;margin:8px 0 15px;background:#111a14;color:white;border:1px solid #31553a;border-radius:10px;font-size:16px}
+textarea{height:180px}
+button{width:100%;padding:15px;border:0;border-radius:10px;background:#39ff88;color:#061109;font-size:16px;font-weight:bold;margin:8px 0}
+.card{background:#111a14;border:1px solid #31553a;padding:15px;border-radius:12px;margin-top:14px}
 </style>
 </head>
 <body>
 <h1>⚡ Web3 AI Reply</h1>
-<p>Gönderiyi ekle, yapay zekâya cevap hazırlat.</p>
+<p>X gönderisini ekle, sana doğal ve özgün Web3 cevapları hazırlayalım.</p>
 
-<textarea id="post" placeholder="X gönderisinin metnini buraya yapıştır..."></textarea>
+<label>X gönderi bağlantısı</label>
+<input id="url" placeholder="https://x.com/...">
 
-<button onclick="prepare()">3 Cevap Hazırla</button>
+<label>Gönderi metni</label>
+<textarea id="post" placeholder="Gönderinin metnini buraya yapıştır..."></textarea>
+
+<button onclick="generate()">AI Cevap Hazırla</button>
 
 <div id="result"></div>
 
 <script>
-function prepare(){
+function generate(){
+const url=document.getElementById("url").value.trim();
 const post=document.getElementById("post").value.trim();
-if(!post){alert("Önce gönderi metnini gir.");return;}
+if(!post){
+alert("Gönderi metnini de eklemelisin.");
+return;
+}
+const prompt=`Bir Web3 topluluk üyesi gibi davran.
+Aşağıdaki X gönderisine uygun 3 farklı Türkçe cevap yaz.
+Cevaplar doğal, samimi, kısa ve özgün olsun.
+Yapay zeka dili kullanma. Gönderide olmayan bilgi uydurma.
+Aynı cümleleri tekrarlama.
+Her cevabı ayrı ver.
 
-const prompt=`Aşağıdaki X gönderisini analiz et.
-Web3 topluluğuna uygun, doğal Türkçe ile 3 farklı cevap hazırla.
-Cevaplar kısa, özgün ve insan yazmış gibi olsun.
-Tekrarlanan kalıplar kullanma.
-Gönderide olmayan bilgi uydurma.
-Sadece cevapları ver.
+Gönderi bağlantısı: ${url}
+Gönderi içeriği: ${post}`;
 
-GÖNDERİ:
-${post}`;
+document.getElementById("result").innerHTML=`
+<div class="card">
+<b>Gönderi hazır!</b>
+<p>Metni ChatGPT'ye aktararak cevaplarını oluşturabilirsin.</p>
+<button onclick="copyPrompt()">Talimatı kopyala</button>
+<button onclick="openAI()">ChatGPT'yi aç</button>
+</div>`;
 
-navigator.clipboard.writeText(prompt).then(()=>{
-document.getElementById("result").innerHTML=
-'<div class="card"><b>Hazır!</b><p>Gönderi ve cevap talimatı kopyalandı.</p><button onclick="window.open(\'https://chatgpt.com/\',\'_blank\')">ChatGPT’yi Aç</button></div>';
-}).catch(()=>{
-document.getElementById("result").innerHTML=
-'<div class="card">Panoya kopyalama başarısız. Metni seçip kopyalamayı dene.</div>';
-});
+window.currentPrompt=prompt;
+}
+function copyPrompt(){
+navigator.clipboard.writeText(window.currentPrompt);
+alert("Kopyalandı!");
+}
+function openAI(){
+window.open("https://chatgpt.com/","_blank");
 }
 </script>
 </body>
