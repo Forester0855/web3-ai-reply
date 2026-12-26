@@ -8,64 +8,107 @@
 <title>Web3 AI Reply</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:22px;background:#080d0a;color:#eaffef;font-family:Arial,sans-serif}
-h1{color:#39ff88}
-p{color:#9aafa1;line-height:1.5}
-input,textarea{width:100%;padding:14px;margin:8px 0 15px;background:#111a14;color:white;border:1px solid #31553a;border-radius:10px;font-size:16px}
-textarea{height:180px}
-button{width:100%;padding:15px;border:0;border-radius:10px;background:#39ff88;color:#061109;font-size:16px;font-weight:bold;margin:8px 0}
-.card{background:#111a14;border:1px solid #31553a;padding:15px;border-radius:12px;margin-top:14px}
+body{
+margin:0;padding:22px;background:#080d0a;
+color:#eaffef;font-family:Arial,sans-serif
+}
+h1{color:#39ff88;font-size:28px}
+p{color:#a3b5a7;line-height:1.5}
+label{display:block;margin-top:20px}
+input,textarea{
+width:100%;padding:14px;margin-top:9px;
+background:#111a14;color:white;
+border:1px solid #31553a;border-radius:10px;
+font-size:16px
+}
+textarea{height:190px;resize:vertical}
+button{
+width:100%;padding:15px;margin-top:14px;
+border:0;border-radius:10px;
+background:#39ff88;color:#061109;
+font-size:16px;font-weight:bold
+}
+.card{
+background:#111a14;border:1px solid #31553a;
+padding:16px;border-radius:12px;margin-top:18px
+}
+.secondary{background:#263d2d;color:white}
 </style>
 </head>
 <body>
+
 <h1>⚡ Web3 AI Reply</h1>
-<p>X gönderisini ekle, sana doğal ve özgün Web3 cevapları hazırlayalım.</p>
+<p>X gönderilerini analiz et, doğal ve özgün Web3 cevapları hazırla.</p>
 
 <label>X gönderi bağlantısı</label>
 <input id="url" placeholder="https://x.com/...">
 
 <label>Gönderi metni</label>
-<textarea id="post" placeholder="Gönderinin metnini buraya yapıştır..."></textarea>
+<textarea id="post" placeholder="X gönderisinin metnini buraya yapıştır..."></textarea>
 
 <button onclick="generate()">AI Cevap Hazırla</button>
 
 <div id="result"></div>
 
 <script>
+let currentPrompt = "";
+
 function generate(){
-const url=document.getElementById("url").value.trim();
-const post=document.getElementById("post").value.trim();
+
+const url = document.getElementById("url").value.trim();
+const post = document.getElementById("post").value.trim();
+
 if(!post){
-alert("Gönderi metnini de eklemelisin.");
+alert("Lütfen gönderi metnini gir.");
 return;
 }
-const prompt=`Bir Web3 topluluk üyesi gibi davran.
-Aşağıdaki X gönderisine uygun 3 farklı Türkçe cevap yaz.
-Cevaplar doğal, samimi, kısa ve özgün olsun.
-Yapay zeka dili kullanma. Gönderide olmayan bilgi uydurma.
-Aynı cümleleri tekrarlama.
-Her cevabı ayrı ver.
 
-Gönderi bağlantısı: ${url}
-Gönderi içeriği: ${post}`;
+currentPrompt = `
+Aşağıdaki X gönderisini analiz et.
 
-document.getElementById("result").innerHTML=`
+Bana 3 farklı Türkçe cevap hazırla.
+
+Kurallar:
+- Doğal ve samimi Web3 topluluğu dili kullan.
+- Yapay zekâ gibi konuşma.
+- Kısa, özgün ve dikkat çekici ol.
+- Gönderide olmayan bilgi uydurma.
+- Gereksiz övgü kullanma.
+- Her cevabın tarzı farklı olsun.
+- Cevapları numaralandır.
+
+Gönderi bağlantısı:
+${url}
+
+Gönderi içeriği:
+${post}
+
+Sadece 3 cevap önerisi üret.
+`;
+
+document.getElementById("result").innerHTML = `
 <div class="card">
-<b>Gönderi hazır!</b>
-<p>Metni ChatGPT'ye aktararak cevaplarını oluşturabilirsin.</p>
-<button onclick="copyPrompt()">Talimatı kopyala</button>
-<button onclick="openAI()">ChatGPT'yi aç</button>
-</div>`;
+<h3>Gönderi analiz için hazır!</h3>
+<p>Gönderi ve talimat ChatGPT'ye aktarılacak.</p>
+<button onclick="openAI()">ChatGPT'de Cevap Oluştur</button>
+<button class="secondary" onclick="copyPrompt()">Talimatı Kopyala</button>
+</div>
+`;
 
-window.currentPrompt=prompt;
 }
-function copyPrompt(){
-navigator.clipboard.writeText(window.currentPrompt);
-alert("Kopyalandı!");
-}
+
 function openAI(){
-window.open("https://chatgpt.com/","_blank");
+const chatUrl = "https://chatgpt.com/?q=" + encodeURIComponent(currentPrompt);
+window.open(chatUrl,"_blank");
+}
+
+function copyPrompt(){
+if(!currentPrompt)return;
+navigator.clipboard.writeText(currentPrompt)
+.then(()=>alert("Talimat kopyalandı."))
+.catch(()=>alert("Kopyalama başarısız."));
 }
 </script>
+
 </body>
 </html>
