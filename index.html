@@ -9,104 +9,89 @@
 <style>
 *{box-sizing:border-box}
 body{
-margin:0;padding:22px;background:#080d0a;
-color:#eaffef;font-family:Arial,sans-serif
+margin:0;padding:24px;background:#080d0a;
+color:#eaffef;font-family:Arial,sans-serif;
 }
 h1{color:#39ff88;font-size:28px}
-p{color:#a3b5a7;line-height:1.5}
-label{display:block;margin-top:20px}
-input,textarea{
-width:100%;padding:14px;margin-top:9px;
+p{color:#a3b5a7;line-height:1.6}
+input{
+width:100%;padding:17px;margin-top:20px;
 background:#111a14;color:white;
-border:1px solid #31553a;border-radius:10px;
-font-size:16px
+border:1px solid #31553a;border-radius:12px;
+font-size:16px;
 }
-textarea{height:190px;resize:vertical}
 button{
-width:100%;padding:15px;margin-top:14px;
-border:0;border-radius:10px;
+width:100%;padding:17px;margin-top:18px;
+border:0;border-radius:12px;
 background:#39ff88;color:#061109;
-font-size:16px;font-weight:bold
+font-size:16px;font-weight:bold;
 }
 .card{
 background:#111a14;border:1px solid #31553a;
-padding:16px;border-radius:12px;margin-top:18px
+padding:18px;border-radius:12px;margin-top:20px;
 }
-.secondary{background:#263d2d;color:white}
 </style>
 </head>
 <body>
 
 <h1>⚡ Web3 AI Reply</h1>
-<p>X gönderilerini analiz et, doğal ve özgün Web3 cevapları hazırla.</p>
+<p>X gönderisinin bağlantısını gir. Yapay zekâ içeriği inceleyip sana 3 özgün cevap hazırlasın.</p>
 
-<label>X gönderi bağlantısı</label>
-<input id="url" placeholder="https://x.com/...">
+<input
+id="url"
+type="url"
+placeholder="X gönderi bağlantısını yapıştır"
+>
 
-<label>Gönderi metni</label>
-<textarea id="post" placeholder="X gönderisinin metnini buraya yapıştır..."></textarea>
-
-<button onclick="generate()">AI Cevap Hazırla</button>
+<button onclick="generate()">3 AI Cevap Hazırla</button>
 
 <div id="result"></div>
 
 <script>
-let currentPrompt = "";
-
 function generate(){
 
-const url = document.getElementById("url").value.trim();
-const post = document.getElementById("post").value.trim();
+const url=document.getElementById("url").value.trim();
 
-if(!post){
-alert("Lütfen gönderi metnini gir.");
+if(!/^https?:\/\/(www\.)?(x\.com|twitter\.com)\//i.test(url)){
+alert("Geçerli bir X gönderi bağlantısı gir.");
 return;
 }
 
-currentPrompt = `
-Aşağıdaki X gönderisini analiz et.
+const prompt=`
+Şu X gönderisinin bağlantısını aç ve gönderinin
+gerçek içeriğini incele:
 
-Bana 3 farklı Türkçe cevap hazırla.
-
-Kurallar:
-- Doğal ve samimi Web3 topluluğu dili kullan.
-- Yapay zekâ gibi konuşma.
-- Kısa, özgün ve dikkat çekici ol.
-- Gönderide olmayan bilgi uydurma.
-- Gereksiz övgü kullanma.
-- Her cevabın tarzı farklı olsun.
-- Cevapları numaralandır.
-
-Gönderi bağlantısı:
 ${url}
 
-Gönderi içeriği:
-${post}
+Gönderinin içeriğini kendin okuyup analiz et.
+İçeriğe erişemiyorsan tahmin yürütme, bunu belirt.
 
-Sadece 3 cevap önerisi üret.
+İçeriğe erişebiliyorsan:
+- 3 farklı Türkçe cevap hazırla.
+- Doğal ve samimi Web3 topluluğu dili kullan.
+- Kısa, özgün ve dikkat çekici yaz.
+- Yapay zekâ gibi konuşma.
+- Gönderide olmayan bilgi uydurma.
+- Her cevap farklı bir yaklaşım taşısın.
+
+Sadece cevap önerilerini sun.
+Hiçbir şeyi otomatik paylaşma.
 `;
 
-document.getElementById("result").innerHTML = `
+document.getElementById("result").innerHTML=`
 <div class="card">
-<h3>Gönderi analiz için hazır!</h3>
-<p>Gönderi ve talimat ChatGPT'ye aktarılacak.</p>
-<button onclick="openAI()">ChatGPT'de Cevap Oluştur</button>
-<button class="secondary" onclick="copyPrompt()">Talimatı Kopyala</button>
-</div>
-`;
+<b>Bağlantı hazır!</b>
+<p>Gönderiyi ChatGPT'de incele ve cevapları oluştur.</p>
+<button onclick="openChat()">ChatGPT'de Aç</button>
+</div>`;
 
+window.replyPrompt=prompt;
 }
 
-function openAI(){
-const chatUrl = "https://chatgpt.com/?q=" + encodeURIComponent(currentPrompt);
-window.open(chatUrl,"_blank");
-}
-
-function copyPrompt(){
-if(!currentPrompt)return;
-navigator.clipboard.writeText(currentPrompt)
-.then(()=>alert("Talimat kopyalandı."))
-.catch(()=>alert("Kopyalama başarısız."));
+function openChat(){
+const link="https://chatgpt.com/?q="+
+encodeURIComponent(window.replyPrompt);
+window.location.href=link;
 }
 </script>
 
